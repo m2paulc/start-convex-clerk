@@ -13,5 +13,6 @@ count.txt
 .vinxi
 todos.json
 sampleData.jsonl
+opencode-conversation*.md
 routeTree.gen.ts
 

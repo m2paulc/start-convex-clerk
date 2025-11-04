@@ -14,4 +14,6 @@ Steps on building this app
 
    **Modify `router.tsx` and `src/routes/__root.tsx` to incorporate Query and Devtools**
 
-3. [] - Install Convex for backend use
+3. [x] - Install Convex for backend use and configure the schema and tasks convex functions. Show results on `routes/index.tsx`.
+
+4. [] - Install and configure Cleck for Authentication and Authorization.

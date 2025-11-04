@@ -1,3 +1,4 @@
+import AppConvexProvider from "@/integrations/convex/provider";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import { QueryClient } from "@tanstack/react-query";
 import {
@@ -48,24 +49,26 @@ function RootDocument({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {children}
-        <TanStackDevtools
-          config={{
-            position: "bottom-right",
-          }}
-          plugins={[
-            {
-              name: "Tanstack Router",
-              render: <TanStackRouterDevtoolsPanel />,
-            },
-            {
-              name: "Tanstack Query",
-              render: <TanStackDevtools />,
-            },
-          ]}
-        />
-        {/* <TanStackRouterDevtools position="bottom-right" /> */}
-        {/* <ReactQueryDevtools buttonPosition="bottom-left" /> */}
+        <AppConvexProvider>
+          {children}
+          <TanStackDevtools
+            config={{
+              position: "bottom-right",
+            }}
+            plugins={[
+              {
+                name: "Tanstack Router",
+                render: <TanStackRouterDevtoolsPanel />,
+              },
+              {
+                name: "Tanstack Query",
+                render: <TanStackDevtools />,
+              },
+            ]}
+          />
+          {/* <TanStackRouterDevtools position="bottom-right" /> */}
+          {/* <ReactQueryDevtools buttonPosition="bottom-left" /> */}
+        </AppConvexProvider>
         <Scripts />
       </body>
     </html>

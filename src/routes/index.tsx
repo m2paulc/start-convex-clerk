@@ -1,7 +1,9 @@
 // src/routes/index.tsx
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
+import { useQuery } from "convex/react";
 import * as fs from "node:fs";
+import { api } from "../../convex/_generated/api";
 
 const filePath = "count.txt";
 
@@ -33,16 +35,26 @@ function Home() {
   const router = useRouter();
   const state = Route.useLoaderData();
 
+  const tasks = useQuery(api.tasks.getTaskList);
+
   return (
-    <button
-      type="button"
-      onClick={() => {
-        updateCount({ data: 1 }).then(() => {
-          router.invalidate();
-        });
-      }}
-    >
-      Add 1 to {state}?
-    </button>
+    <main className="flex flex-col justify-center items-center gap-8 my-8">
+      <div>
+        {tasks?.map((task) => (
+          <article key={task._id}>{task.taskName}</article>
+        ))}
+      </div>
+
+      <button
+        type="button"
+        onClick={() => {
+          updateCount({ data: 1 }).then(() => {
+            router.invalidate();
+          });
+        }}
+      >
+        Add 1 to {state}?
+      </button>
+    </main>
   );
 }
